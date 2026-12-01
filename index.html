@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- Encodage des caractères : permet d'afficher les accents -->
+  <meta charset="UTF-8">
+  <!-- Adapte l'affichage à la taille de l'écran (téléphone, ordinateur) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio de Prénom Nom | BTS SIO</title>
+  <!-- Lien vers la feuille de style -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== EN-TÊTE ET MENU ===== -->
+  <header>
+    <p class="logo">Prénom Nom</p>
+    <!-- nav : regroupe les liens du menu. data-onglet indique la section à afficher -->
+    <nav>
+      <button class="lien-menu" data-onglet="accueil">Accueil</button>
+      <button class="lien-menu" data-onglet="cv">CV</button>
+      <button class="lien-menu" data-onglet="parcours">Parcours</button>
+      <button class="lien-menu" data-onglet="experiences">Stages</button>
+      <button class="lien-menu" data-onglet="e5">E5</button>
+      <button class="lien-menu" data-onglet="e6">E6</button>
+      <button class="lien-menu" data-onglet="veille">Veille</button>
+      <button class="lien-menu" data-onglet="contact">Contact</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== ONGLET ACCUEIL (affiché au départ grâce à la classe active) ===== -->
+    <section id="accueil" class="onglet active">
+      <h1>Ange ADOUNKPE</h1>
+      <p class="sous-titre">Étudiant(e) en BTS SIO, option SLAM, Nexa Digital School</p>
+      <p>Étudiant en 1re année de BTS SIO, option SLAM, à Nexa Digital School, titulaire d’un baccalauréat scientifique série C
+(Bénin), mention Bien. Je recherche une alternance pour développer mes compétences en développement logiciel et
+en support informatique. Curieux, sérieux et motivé, je souhaite contribuer à des projets techniques, apprendre auprès
+d’une équipe et participer à l’accompagnement des utilisateurs.</p>
+      <p><strong>Objectif professionnel :</strong> Je recherche une alternance pour développer mes compétences en développement logiciel et
+en support informatique.</p>
+    </section>
+
+    <!-- ===== ONGLET CV ===== -->
+    <section id="cv" class="onglet">
+      <h2>Mon CV</h2>
+      <p>Téléchargez mon CV au format PDF :</p>
+      <!-- Déposez votre fichier cv.pdf dans le même dossier que index.html -->
+      <a class="bouton" href="cv.pdf" target="_blank">Télécharger mon CV</a>
+    </section>
+
+    <!-- ===== ONGLET PARCOURS ===== -->
+    <section id="parcours" class="onglet">
+      <h2>Mon parcours académique</h2>
+      <ul>
+        <li><strong>Année en cours :</strong> BTS SIO, option ..., établissement ...</li>
+        <li><strong>Année :</strong> Baccalauréat ..., lycée ...</li>
+        <li><strong>Certifications :</strong> PIX, MOOC SecNumacadémie, ...</li>
+      </ul>
+    </section>
+
+    <!-- ===== ONGLET STAGES ET ALTERNANCE ===== -->
+    <section id="experiences" class="onglet">
+      <h2>Stages et alternance</h2>
+      <article class="carte">
+        <h3>Entreprise ... (période)</h3>
+        <p><strong>Missions :</strong> ...</p>
+        <p><strong>Outils :</strong> ...</p>
+        <p><strong>Compétences mobilisées :</strong> ...</p>
+      </article>
+      <p>Pas encore d'expérience ? Indiquez votre recherche de stage ou d'alternance.</p>
+    </section>
+
+    <!-- ===== ONGLET E5 ===== -->
+    <section id="e5" class="onglet">
+      <h2>Épreuve E5 : compétences du Bloc 1</h2>
+      <table>
+        <tr><th>Compétence</th><th>Réalisations (preuves)</th></tr>
+        <tr><td>Gérer le patrimoine informatique</td><td>...</td></tr>
+        <tr><td>Répondre aux incidents et aux demandes d'assistance et d'évolution</td><td>...</td></tr>
+        <tr><td>Développer la présence en ligne de l'organisation</td><td>...</td></tr>
+        <tr><td>Travailler en mode projet</td><td>...</td></tr>
+        <tr><td>Mettre à disposition des utilisateurs un service informatique</td><td>...</td></tr>
+        <tr><td>Organiser son développement professionnel</td><td>Ce portfolio, ma veille technologique</td></tr>
+      </table>
+
+      <!-- Une fiche par réalisation : copiez ce bloc autant de fois que nécessaire -->
+      <article class="carte">
+        <h3>Réalisation 1 : titre</h3>
+        <p><strong>Contexte :</strong> ...</p>
+        <p><strong>Besoin ou objectif :</strong> ...</p>
+        <p><strong>Outils et technologies :</strong> ...</p>
+        <p><strong>Étapes réalisées :</strong> ...</p>
+        <p><strong>Résultat et preuves :</strong> captures, documents ...</p>
+        <p><strong>Compétences mobilisées :</strong> ...</p>
+      </article>
+    </section>
+
+    <!-- ===== ONGLET E6 ===== -->
+    <section id="e6" class="onglet">
+      <h2>Épreuve E6 : mon option</h2>
+      <p>Présentation de l'option SISR (administration des systèmes et des réseaux) ou SLAM (conception et développement d'applications).</p>
+      <article class="carte">
+        <h3>Réalisation professionnelle 1 : titre</h3>
+        <p>Objectif, technologies, état d'avancement ...</p>
+      </article>
+    </section>
+
+    <!-- ===== ONGLET VEILLE : la liste est générée par script.js ===== -->
+    <section id="veille" class="onglet">
+      <h2>Veille technologique</h2>
+      <p><strong>Sujet :</strong> ...</p>
+      <p><strong>Outils :</strong> Google Alerts (mots clés : ...), flux RSS ...</p>
+      <!-- La liste des articles est remplie automatiquement à partir du tableau articlesVeille -->
+      <div id="liste-veille"></div>
+    </section>
+
+    <!-- ===== ONGLET CONTACT ===== -->
+    <section id="contact" class="onglet">
+      <h2>Me contacter</h2>
+      <ul>
+        <li>Mail : <a href="mailto:prenom.nom@exemple.fr">prenom.nom@exemple.fr</a></li>
+        <li>LinkedIn : <a href="https://www.linkedin.com/" target="_blank">mon profil</a></li>
+        <li>GitHub : <a href="https://github.com/" target="_blank">mon GitHub</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Prénom Nom | BTS SIO | Portfolio</p>
+  </footer>
+
+  <!-- Le script est chargé à la fin, quand toute la page existe -->
+  <script src="script.js"></script>
+</body>
+</html>
