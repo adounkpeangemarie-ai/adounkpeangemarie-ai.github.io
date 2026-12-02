@@ -45,7 +45,15 @@ const articlesVeille = [
     lien: "https://cyber.gouv.fr/actualites/panorama-de-la-cybermenace-2024-mobilisation-et-vigilance-face-aux-attaquants/",
     resume: "Le panorama de l’ANSSI indique que les PME, TPE et entreprises de taille intermédiaire représentaient 37 % des victimes de rançongiciels recensées en 2024.",
     interet: "Les techniciens SIO doivent protéger les postes et les données, installer les mises à jour et vérifier que les sauvegardes peuvent être restaurées."
-  }
+  },
+  {
+    titre: "L’ANSSI publie son rapport sur les cyberattaques ayant touché la DGFiP",
+    source: "ANSSI",
+    date: "2026-09-29",
+    lien: "https://cyber.gouv.fr/actualites/lanssi-publie-le-rapport-dincident-sur-les-cyberattaques-ayant-touche-la-dgfip/",
+    resume: "L’ANSSI explique que des cyberattaques contre la DGFiP ont entraîné des vols de données. Le rapport relève notamment l’utilisation d’identifiants volés, un manque de cloisonnement entre certains systèmes et des lacunes dans la détection des activités suspectes.",
+    interet: "Cet incident montre l’importance d’utiliser l’authentification forte, de limiter les accès aux données sensibles et de surveiller les systèmes pour repérer rapidement les connexions inhabituelles."
+  },
 ];
 
 // Affiche les articles du plus récent au plus ancien
