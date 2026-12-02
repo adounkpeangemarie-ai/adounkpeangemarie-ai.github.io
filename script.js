@@ -1,54 +1,42 @@
-// =====================================================================
-// 1. NAVIGATION ENTRE LES ONGLETS
-// =====================================================================
-
-// On récupère tous les boutons du menu et toutes les sections
+// 1. Navigation entre les onglets
 const boutons = document.querySelectorAll(".lien-menu");
 const onglets = document.querySelectorAll(".onglet");
 
-// Affiche l'onglet dont l'identifiant (id) est passé en paramètre
 function afficherOnglet(id) {
-  // On cache toutes les sections
+  // Cache toutes les sections
   onglets.forEach(function (section) {
     section.classList.remove("active");
   });
-  // On affiche seulement la section demandée
-  document.getElementById(id).classList.add("active");
 
-  // On met en couleur le bouton correspondant dans le menu
+  // Affiche la section demandée si elle existe
+  const sectionDemandee = document.getElementById(id);
+  if (!sectionDemandee) {
+    console.error("Onglet introuvable :", id);
+    return;
+  }
+  sectionDemandee.classList.add("active");
+
+  // Met en évidence le bouton correspondant
   boutons.forEach(function (bouton) {
     bouton.classList.toggle("actif", bouton.dataset.onglet === id);
   });
 }
 
-// Pour chaque bouton : au clic, on affiche l'onglet indiqué dans data-onglet
 boutons.forEach(function (bouton) {
   bouton.addEventListener("click", function () {
     afficherOnglet(bouton.dataset.onglet);
   });
 });
 
-// =====================================================================
-// 2. VEILLE TECHNOLOGIQUE
-// Pour ajouter un article : copiez un bloc { ... } et modifiez-le.
-// Le plus récent en premier. Mettez à jour avant le dépôt et la soutenance !
-// =====================================================================
+// 2. Articles de veille
 const articlesVeille = [
   {
-    titre: "Titre de l'article",
-    source: "Nom du site",
-    date: "2026-11-25",
-    lien: "https://exemple.fr/article",
-    resume: "Résumé de l'article avec vos propres mots.",
-    interet: "Pourquoi c'est important pour un technicien SIO."
-  },
-  {
-    titre: "Titre d'un deuxième article",
-    source: "Nom du site",
-    date: "2026-11-20",
-    lien: "https://exemple.fr/article2",
-    resume: "Résumé de l'article avec vos propres mots.",
-    interet: "Pourquoi c'est important pour un technicien SIO."
+    titre: "L'intelligence artificielle bouleverse le métier de développeur",
+    source: "Le Monde",
+    date: "2026-06-03",
+    lien: "https://www.lemonde.fr/economie/article/2026/06/03/je-n-ecris-plus-de-lignes-de-code-comment-l-ia-bouleverse-le-metier-de-developpeur_6696565_3234.html",
+    resume: "L'intelligence artificielle transforme le métier de développeur. Elle permet de générer du code, de créer des applications et d'effectuer des tests plus rapidement. Les développeurs doivent cependant vérifier les résultats produits par ces outils.",
+    interet: "Les techniciens SIO doivent maîtriser les bases de la programmation et apprendre à utiliser les outils d'intelligence artificielle pour améliorer leur travail."
   },
   {
     titre: "Panorama de la cybermenace 2024 : les PME face aux rançongiciels",
@@ -56,28 +44,40 @@ const articlesVeille = [
     date: "2025-03-11",
     lien: "https://cyber.gouv.fr/actualites/panorama-de-la-cybermenace-2024-mobilisation-et-vigilance-face-aux-attaquants/",
     resume: "Le panorama de l’ANSSI indique que les PME, TPE et entreprises de taille intermédiaire représentaient 37 % des victimes de rançongiciels recensées en 2024.",
-    interet: "Les techniciens SIO doivent protéger les postes et les données, installer les mises à jour et veiller à ce que des sauvegardes puissent être restaurées."
+    interet: "Les techniciens SIO doivent protéger les postes et les données, installer les mises à jour et vérifier que les sauvegardes peuvent être restaurées."
   }
-  
 ];
 
-// Construit le HTML de chaque article et l'insère dans la page
+// Affiche les articles du plus récent au plus ancien
 function afficherVeille() {
   const zone = document.getElementById("liste-veille");
-  let html = "";
-  articlesVeille.forEach(function (article) {
-    html += `
-      <article class="carte">
-        <h3>${article.titre}</h3>
-        <p class="date-article">${article.source} | ${article.date}</p>
-        <p><strong>Résumé :</strong> ${article.resume}</p>
-        <p><strong>Intérêt :</strong> ${article.interet}</p>
-        <a href="${article.lien}" target="_blank">Lire l'article</a>
-      </article>`;
+
+  if (!zone) {
+    console.error("La zone #liste-veille est introuvable.");
+    return;
+  }
+
+  const articlesTries = [...articlesVeille].sort(function (a, b) {
+    return new Date(b.date) - new Date(a.date);
   });
-  zone.innerHTML = html;
+
+  zone.innerHTML = articlesTries
+    .map(function (article) {
+      return `
+        <article class="carte">
+          <h3>${article.titre}</h3>
+          <p class="date-article">${article.source} | ${article.date}</p>
+          <p><strong>Résumé :</strong> ${article.resume}</p>
+          <p><strong>Intérêt :</strong> ${article.interet}</p>
+          <a href="${article.lien}" target="_blank" rel="noopener noreferrer">
+            Lire l'article
+          </a>
+        </article>
+      `;
+    })
+    .join("");
 }
 
-// Au chargement de la page : on affiche la veille et l'onglet Accueil
+// Lance l'affichage
 afficherVeille();
 afficherOnglet("accueil");
